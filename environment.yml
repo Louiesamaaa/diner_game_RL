@@ -1,0 +1,22 @@
+name: diner-game
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      # Game
+      - pygame-ce            # window, drawing, clicks, sound (use "import pygame")
+
+      # Reinforcement learning
+      - gymnasium            # standard format for RL environments
+      - stable-baselines3    # DQN and PPO (also installs PyTorch)
+      # Do not use stable-baselines3[extra]: it installs the original pygame,
+      # which conflicts with pygame-ce.
+
+      # Results and training progress
+      - numpy
+      - matplotlib           # charts comparing the agent with the rule players
+      - tensorboard          # live training graphs
+      - tqdm                 # progress bar
+      - rich                 # needed by the Stable-Baselines3 progress bar
